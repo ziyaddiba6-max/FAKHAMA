@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zee Yaad</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif;}
+body,html{height:100%;overflow:hidden;background:#000;color:#fff;perspective:1000px;}
+.container{position:relative;z-index:1;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;transform-style:preserve-3d;}
+h1{font-size:90px;text-shadow:0 0 20px #ff00ff,0 0 40px #00ffff,0 0 60px #ff00ff;letter-spacing:2px;margin-bottom:60px;transition: transform 0.5s;}
+.logo{width:300px;height:300px;background:url('logo.png') no-repeat center/cover;border-radius:25px;box-shadow:0 0 50px #ff00ff,0 0 100px #00ffff;animation:logoGlow 2s infinite alternate;margin-bottom:60px;transition: transform 0.5s;}
+@keyframes logoGlow{0%{box-shadow:0 0 40px #ff00ff,0 0 80px #00ffff;transform:scale(1);}50%{box-shadow:0 0 80px #ff00ff,0 0 160px #00ffff;transform:scale(1.05);}100%{box-shadow:0 0 60px #ff00ff,0 0 120px #00ffff;transform:scale(1);}}
+.links{display:flex;flex-direction:column;gap:50px;width:450px;}
+.link-btn{background:linear-gradient(135deg,#ff00ff,#00ffff);padding:35px;border-radius:30px;text-align:center;font-size:30px;color:#fff;text-decoration:none;box-shadow:0 0 50px #ff00ff,0 0 100px #00ffff;backdrop-filter:blur(6px);transition:all 0.4s;}
+.link-btn:hover{transform:scale(1.2) rotate(-2deg);box-shadow:0 0 100px #ff00ff,0 0 200px #00ffff;background:linear-gradient(45deg,#00ffff,#ff00ff);}
+@media(max-width:768px){.links{width:90%;gap:25px;}h1{font-size:60px;}.link-btn{font-size:22px;padding:25px;}.logo{width:200px;height:200px;}}
+.background-video{position:fixed;top:0;left:0;width:100%;height:100%;object-fit:cover;z-index:-3;filter:brightness(0.3) contrast(1.3);}
+.stars{position:fixed;width:100%;height:100%;z-index:-2;overflow:hidden;}
+.star{position:absolute;background:white;border-radius:50%;opacity:0.8;animation:twinkle linear infinite;}
+@keyframes twinkle{0%{transform:scale(1);opacity:0.5;}50%{transform:scale(1.5);opacity:1;}100%{transform:scale(1);opacity:0.5;}}
+.neon-overlay{position:fixed;top:0;left:0;width:100%;height:100%;background:radial-gradient(circle,rgba(255,0,255,0.1) 0%,transparent 70%);z-index:-1;animation:neonMove 10s linear infinite alternate;}
+@keyframes neonMove{0%{transform:translate(0,0);}50%{transform:translate(50px,30px);}100%{transform:translate(0,0);}}
+.parallax-layer{position:absolute;width:200%;height:200%;background:radial-gradient(circle,#ff00ff 2%,transparent 3%) center/50px 50px repeat;animation:layerMove linear infinite;opacity:0.2;}
+.layer1{animation-duration:60s;} .layer2{animation-duration:120s;} .layer3{animation-duration:180s;opacity:0.15;}
+@keyframes layerMove{0%{transform:translate(0,0);}100%{transform:translate(-100px,-50px);}}
+</style>
+</head>
+<body>
+
+<!-- خلفية فيديو أنمي -->
+<video class="background-video" autoplay muted loop>
+    <source src="anime-background.mp4" type="video/mp4">
+    Il tuo browser non supporta il video.
+</video>
+
+<!-- نجوم متحركة -->
+<div class="stars"></div>
+
+<!-- أضواء نيون -->
+<div class="neon-overlay"></div>
+
+<!-- Layers Parallax -->
+<div class="parallax-layer layer1"></div>
+<div class="parallax-layer layer2"></div>
+<div class="parallax-layer layer3"></div>
+
+<div class="container">
+    <div class="logo"></div>
+    <h1>Zee Yaad</h1>
+    <div class="links">
+        <a class="link-btn" href="https://www.instagram.com/ziyad_3askary?igsh=MWVtbmlxeHh6MTg2ag==" target="_blank">Instagram</a>
+        <a class="link-btn" href="https://www.facebook.com/zee.aad.2025" target="_blank">Facebook</a>
+        <a class="link-btn" href="mailto:Ziyaddiba3@gmail.com">Gmail</a>
+        <a class="link-btn" href="https://wa.me/212619520416" target="_blank">WhatsApp</a>
+    </div>
+</div>
+
+<!-- أصوات أنمي -->
+<audio id="animeAudio" autoplay loop>
+    <source src="anime-sound.mp3" type="audio/mpeg">
+    Il tuo browser non supporta l'audio.
+</audio>
+
+<script>
+// نجوم متحركة
+const starsContainer=document.querySelector('.stars');
+for(let i=0;i<150;i++){
+    const star=document.createElement('div');
+    star.classList.add('star');
+    star.style.width=star.style.height=Math.random()*3+1+'px';
+    star.style.top=Math.random()*100+'%';
+    star.style.left=Math.random()*100+'%';
+    star.style.animationDuration=(Math.random()*3+2)+'s';
+    starsContainer.appendChild(star);
+}
+
+// تأثير Parallax عند تحريك الماوس
+document.addEventListener('mousemove',e=>{
+    const x=(window.innerWidth/2-e.clientX)/50;
+    const y=(window.innerHeight/2-e.clientY)/50;
+    document.querySelector('.container').style.transform=`rotateY(${x}deg) rotateX(${y}deg)`;
+    document.querySelector('.logo').style.transform=`translateZ(50px) rotateY(${x}deg) rotateX(${y}deg)`;
+});
+</script>
+
+</body>
+</html>
